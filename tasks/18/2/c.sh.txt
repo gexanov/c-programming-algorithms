@@ -1,0 +1,1 @@
+gcc -shared -fPIC -O2 -o core.so core.c

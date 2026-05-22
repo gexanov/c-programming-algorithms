@@ -1,0 +1,4 @@
+user_examples/digit_7.pgm
+user_examples/digit_2.pgm
+user_examples/digit_1.pgm
+user_examples/digit_7.bmp

@@ -1,0 +1,10 @@
+{
+  "version": "0.2.1",
+  "tasks": [
+    {
+      "taskLabel": "задача-2",
+      "appliesTo": "2.c",
+      "type": "launch"
+    }
+  ]
+}

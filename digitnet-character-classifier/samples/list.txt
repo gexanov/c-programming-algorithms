@@ -1,0 +1,3 @@
+samples/sample0.pgm
+samples/sample1.pgm
+samples/sample2.pgm

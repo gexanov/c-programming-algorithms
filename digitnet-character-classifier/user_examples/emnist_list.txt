@@ -1,0 +1,2 @@
+user_examples/emnist_sample0.pgm
+user_examples/emnist_sample1.pgm

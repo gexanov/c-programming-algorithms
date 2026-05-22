@@ -1,0 +1,11 @@
+# Архитектура сети: 784 входа (28x28), два скрытых слоя, 10 классов
+neurons: 784, 128, 64, 10
+learning_rate: 0.01
+regularization: 0.0005
+epochs: 50
+noise_ratio: 0.08
+noise_amplitude: 0.2
+seed: 42
+train_samples_per_class: 120
+test_samples_per_class: 30
+print_every: 10

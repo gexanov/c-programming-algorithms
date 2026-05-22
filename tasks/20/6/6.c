@@ -1,0 +1,198 @@
+#include <stdio.h>
+#include <stdlib.h>
+
+typedef struct
+{
+    char data[1 << 16];
+    size_t idx;
+    size_t size;
+} FastScanner;
+
+static FastScanner fs;
+
+static int next_char(void)
+{
+    if (fs.idx >= fs.size)
+    {
+        fs.size = fread(fs.data, 1, sizeof(fs.data), stdin);
+        fs.idx = 0;
+        if (fs.size == 0)
+        {
+            return EOF;
+        }
+    }
+    return (unsigned char)fs.data[fs.idx++];
+}
+
+static int read_int(int *out)
+{
+    int c;
+    int sign = 1;
+    int value = 0;
+
+    do
+    {
+        c = next_char();
+        if (c == EOF)
+        {
+            return 0;
+        }
+    } while (c <= ' ');
+
+    if (c == '-')
+    {
+        sign = -1;
+        c = next_char();
+    }
+
+    while (c > ' ')
+    {
+        value = value * 10 + (c - '0');
+        c = next_char();
+    }
+
+    *out = value * sign;
+    return 1;
+}
+
+static int cmp_int(const void *a, const void *b)
+{
+    int x = *(const int *)a;
+    int y = *(const int *)b;
+    return (x > y) - (x < y);
+}
+
+int main(void)
+{
+    int n, m;
+    if (!read_int(&n) || !read_int(&m))
+    {
+        return 0;
+    }
+
+    int edge_slots = 2 * m;
+    int *head = (int *)malloc((n + 1) * sizeof(int));
+    int *to = (int *)malloc(edge_slots * sizeof(int));
+    int *next = (int *)malloc(edge_slots * sizeof(int));
+    int *edge_id = (int *)malloc(edge_slots * sizeof(int));
+
+    for (int i = 0; i <= n; ++i)
+    {
+        head[i] = -1;
+    }
+
+    int ptr = 0;
+    for (int i = 1; i <= m; ++i)
+    {
+        int u, v;
+        read_int(&u);
+        read_int(&v);
+
+        to[ptr] = v;
+        edge_id[ptr] = i;
+        next[ptr] = head[u];
+        head[u] = ptr++;
+
+        to[ptr] = u;
+        edge_id[ptr] = i;
+        next[ptr] = head[v];
+        head[v] = ptr++;
+    }
+
+    int *tin = (int *)calloc(n + 1, sizeof(int));
+    int *low = (int *)malloc((n + 1) * sizeof(int));
+    int *parent_vertex = (int *)calloc(n + 1, sizeof(int));
+    int *parent_edge = (int *)malloc((n + 1) * sizeof(int));
+    int *iter = (int *)malloc((n + 1) * sizeof(int));
+    int *stack = (int *)malloc(n * sizeof(int));
+    int *bridges = (int *)malloc(m * sizeof(int));
+    int bridge_count = 0;
+    int timer = 0;
+
+    for (int start = 1; start <= n; ++start)
+    {
+        if (tin[start] != 0)
+        {
+            continue;
+        }
+
+        int top = 0;
+        stack[top++] = start;
+        parent_vertex[start] = 0;
+        parent_edge[start] = -1;
+        iter[start] = head[start];
+        tin[start] = low[start] = ++timer;
+
+        while (top > 0)
+        {
+            int u = stack[top - 1];
+            int e = iter[u];
+
+            if (e == -1)
+            {
+                --top;
+                int p = parent_vertex[u];
+                if (p != 0)
+                {
+                    if (low[u] < low[p])
+                    {
+                        low[p] = low[u];
+                    }
+                    if (low[u] > tin[p])
+                    {
+                        bridges[bridge_count++] = parent_edge[u];
+                    }
+                }
+                continue;
+            }
+
+            iter[u] = next[e];
+            int v = to[e];
+            int id = edge_id[e];
+
+            if (id == parent_edge[u])
+            {
+                continue;
+            }
+
+            if (tin[v] == 0)
+            {
+                parent_vertex[v] = u;
+                parent_edge[v] = id;
+                iter[v] = head[v];
+                tin[v] = low[v] = ++timer;
+                stack[top++] = v;
+            }
+            else if (tin[v] < low[u])
+            {
+                low[u] = tin[v];
+            }
+        }
+    }
+
+    qsort(bridges, bridge_count, sizeof(int), cmp_int);
+
+    printf("%d\n", bridge_count);
+    for (int i = 0; i < bridge_count; ++i)
+    {
+        if (i > 0)
+        {
+            putchar(' ');
+        }
+        printf("%d", bridges[i]);
+    }
+    putchar('\n');
+
+    free(head);
+    free(to);
+    free(next);
+    free(edge_id);
+    free(tin);
+    free(low);
+    free(parent_vertex);
+    free(parent_edge);
+    free(iter);
+    free(stack);
+    free(bridges);
+    return 0;
+}

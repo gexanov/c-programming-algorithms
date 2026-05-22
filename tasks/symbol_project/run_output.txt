@@ -1,0 +1,91 @@
+Конфигурация сети:
+  layers: 784 -> 128 -> 64 -> 10
+  learning_rate: 0.010000
+  regularization: 0.000500
+  epochs: 50
+  noise_ratio: 0.0800
+  noise_amplitude: 0.2000
+  seed: 42
+  train_samples_per_class: 120
+  test_samples_per_class: 30
+  print_every: 10
+Сгенерирован синтетический датасет: train=1200, test=300
+
+Старт обучения...
+epoch    1 | train_loss=0.634345 | train_acc=0.8158 | test_loss=0.070750 | test_acc=1.0000
+epoch   10 | train_loss=0.002657 | train_acc=1.0000 | test_loss=0.002571 | test_acc=1.0000
+epoch   20 | train_loss=0.001775 | train_acc=1.0000 | test_loss=0.001742 | test_acc=1.0000
+epoch   30 | train_loss=0.001577 | train_acc=1.0000 | test_loss=0.001619 | test_acc=1.0000
+epoch   40 | train_loss=0.001545 | train_acc=1.0000 | test_loss=0.001607 | test_acc=1.0000
+epoch   50 | train_loss=0.001525 | train_acc=1.0000 | test_loss=0.001538 | test_acc=1.0000
+
+Прогнозы для первых 5 тестовых объектов:
+
+Объект 0, true_label=1
+Вероятности классов:
+  class 0 -> 0.000003
+  class 1 -> 0.999856
+  class 2 -> 0.000000
+  class 3 -> 0.000004
+  class 4 -> 0.000101
+  class 5 -> 0.000000
+  class 6 -> 0.000000
+  class 7 -> 0.000029
+  class 8 -> 0.000001
+  class 9 -> 0.000006
+
+Объект 1, true_label=6
+Вероятности классов:
+  class 0 -> 0.000000
+  class 1 -> 0.000000
+  class 2 -> 0.000000
+  class 3 -> 0.000000
+  class 4 -> 0.000000
+  class 5 -> 0.000169
+  class 6 -> 0.999746
+  class 7 -> 0.000000
+  class 8 -> 0.000085
+  class 9 -> 0.000000
+
+Объект 2, true_label=9
+Вероятности классов:
+  class 0 -> 0.000001
+  class 1 -> 0.000048
+  class 2 -> 0.000000
+  class 3 -> 0.001517
+  class 4 -> 0.001831
+  class 5 -> 0.002588
+  class 6 -> 0.000010
+  class 7 -> 0.000031
+  class 8 -> 0.000669
+  class 9 -> 0.993305
+
+Объект 3, true_label=2
+Вероятности классов:
+  class 0 -> 0.000095
+  class 1 -> 0.000000
+  class 2 -> 0.995282
+  class 3 -> 0.000388
+  class 4 -> 0.000000
+  class 5 -> 0.000000
+  class 6 -> 0.000001
+  class 7 -> 0.000002
+  class 8 -> 0.004232
+  class 9 -> 0.000000
+
+Объект 4, true_label=4
+Вероятности классов:
+  class 0 -> 0.000000
+  class 1 -> 0.000369
+  class 2 -> 0.000000
+  class 3 -> 0.000004
+  class 4 -> 0.998888
+  class 5 -> 0.000119
+  class 6 -> 0.000000
+  class 7 -> 0.000000
+  class 8 -> 0.000001
+  class 9 -> 0.000620
+
+Файл heatmap.txt сохранён.
+Файл loss.txt сохранён.
+0:13.74

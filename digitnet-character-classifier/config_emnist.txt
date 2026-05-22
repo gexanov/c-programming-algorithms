@@ -1,0 +1,26 @@
+# EMNIST Balanced: all 47 dataset classes, digits + selected letters.
+# Set train/test limits to 0 to use the whole split.
+neurons: 784, 128, 47
+
+learning_rate: 0.01
+regularization: 0.00005
+epochs: 10
+train_limit: 0
+test_limit: 0
+
+noise_probability: 0.07
+noise_delta: 0.2
+seed: 77
+
+train_images: data_emnist/emnist-balanced-train-images.idx3-ubyte
+train_labels: data_emnist/emnist-balanced-train-labels.idx1-ubyte
+test_images: data_emnist/emnist-balanced-test-images.idx3-ubyte
+test_labels: data_emnist/emnist-balanced-test-labels.idx1-ubyte
+
+class_names: data_emnist/emnist-balanced-mapping.txt
+transpose_images: 1
+label_offset: 0
+
+model_path: model_emnist.txt
+heatmap_path: heatmap_emnist.txt
+loss_path: loss_emnist.txt
